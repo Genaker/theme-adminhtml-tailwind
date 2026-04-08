@@ -1,0 +1,26 @@
+<?php
+/**
+ * Dashboard totals — DaisyUI stats (https://daisyui.com/components/stat/).
+ */
+use Magento\Backend\Block\Dashboard\Totals;
+use Magento\Framework\Escaper;
+
+/** @var Totals $block */
+/** @var Escaper $escaper */
+?>
+<?php if (count($block->getTotals()) > 0): ?>
+    <div class="tw-dashboard-totals stats stats-horizontal shadow-md" id="dashboard_diagram_totals">
+        <?php foreach ($block->getTotals() as $total): ?>
+            <div class="stat bg-base-100">
+                <div class="stat-title"><?= $escaper->escapeHtml($total['label']) ?></div>
+                <div class="stat-value text-primary">
+                    <?= /* @noEscape */ $total['value'] ?>
+                </div>
+                <?php if (!empty($total['decimals'])): ?>
+                    <div class="stat-desc"><?= /* @noEscape */ $total['decimals'] ?></div>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?= $block->getChildHtml() ?>
+<?php endif; ?>

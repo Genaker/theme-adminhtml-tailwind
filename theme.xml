@@ -1,0 +1,9 @@
+<!--
+/**
+ * Genaker Tailwind — admin child theme (inherit Magento backend; Tailwind layered on core LESS).
+ */
+-->
+<theme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/theme.xsd">
+    <title>Genaker Tailwind Admin</title>
+    <parent>Magento/backend</parent>
+</theme>

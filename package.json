@@ -1,0 +1,27 @@
+{
+  "name": "genaker-theme-adminhtml-tailwind",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:tilewindscss": "MAGENTO_THEME_ROOT=$PWD node ../theme-frontend-win-luna/scripts/merge-scss.cjs",
+    "build:tilewindscss:min": "MAGENTO_THEME_ROOT=$PWD node ../theme-frontend-win-luna/scripts/merge-scss.cjs --minify",
+    "bump:static-version": "node scripts/bump-static-deploy-version.cjs",
+    "build:tailwind": "npm run build:tilewindscss && npx @tailwindcss/cli -i ./web/tailwind/input.css -o ./web/css/tailwind.css",
+    "sync:pub": "node scripts/sync-admin-pub-static.cjs",
+    "build:tailwind:pub": "npm run build:tailwind && npm run sync:pub"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "@tailwindcss/oxide-linux-x64-gnu": "^4.2.2",
+    "autoprefixer": "^10.4.20",
+    "daisyui": "^5.5.19",
+    "glob": "^10.4.5",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0",
+    "postcss-scss": "^4.0.9",
+    "sass": "^1.81.0",
+    "tailwindcss": "^4.2.2"
+  }
+}

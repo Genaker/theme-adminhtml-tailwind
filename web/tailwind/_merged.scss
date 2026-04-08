@@ -1,0 +1,201 @@
+/*
+ * AUTO-GENERATED — do not edit by hand.
+ * Source: scripts/merge-scss.cjs
+ * Files (4): web/tailwind/modules/admin-base/admin-base.scss, web/tailwind/modules/admin-dashboard/admin-dashboard.scss, web/tailwind/modules/admin-menu/admin-menu.scss, web/tailwind/extensions/_load-order.scss
+ */
+
+
+/* ---- web/tailwind/modules/admin-base/admin-base.scss ---- */
+/**
+ * Admin base — global shell. Magento/backend `styles.css` stays loaded from the parent theme;
+ * Tailwind layers (components in web/tailwind/modules) refine menu, dashboard, etc.
+ */
+
+/* Minimal shell; prefer @layer components in admin-menu / admin-dashboard for new UI. */
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #303030;
+  font-size: 1.4rem;
+  line-height: 1.36;
+}
+
+/*
+ * Magento/backend: Admin Icons glyph on :checked::after for radios/checkboxes under .admin__scope-old.
+ * Removes duplicate “check” when using DaisyUI or native accent — keep a single visual.
+ */
+.admin__scope-old input[type="radio"]:checked::after,
+.admin__scope-old input[type="checkbox"]:checked::after {
+  content: none !important;
+  display: none !important;
+  font-family: initial !important;
+}
+
+/* ---- web/tailwind/modules/admin-dashboard/admin-dashboard.scss ---- */
+/**
+ * Dashboard — stats / jQuery UI tabs / data grids.
+ * Do not @apply DaisyUI tabs/tab/table-* here: they expand to nested & rules that break some CSS consumers.
+ */
+
+@layer components {
+  .tw-dashboard .tw-dashboard-totals.stats {
+    @apply w-full overflow-x-auto rounded-box border border-base-300 bg-base-100;
+  }
+
+  .tw-dashboard .tw-dashboard-totals .stat {
+    border-color: var(--color-base-200);
+  }
+
+  .tw-dashboard .ui-tabs-nav.tabs-horiz,
+  .tw-dashboard ul.tabs-horiz.ui-tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-radius: var(--radius-field);
+    background-color: var(--color-base-200);
+    padding: calc(var(--spacing) * 1);
+  }
+
+  .tw-dashboard .ui-tabs-nav > li {
+    @apply m-0 list-none p-0;
+  }
+
+  .tw-dashboard .ui-tabs-nav > li > a.ui-tabs-anchor,
+  .tw-dashboard .ui-tabs-nav > li > a.tab-item-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+    border-radius: var(--radius-field);
+    color: var(--color-base-content);
+    text-decoration-line: none;
+  }
+
+  .tw-dashboard .ui-tabs-nav > li.ui-tabs-active > a,
+  .tw-dashboard .ui-tabs-nav > li.ui-state-active > a {
+    background-color: var(--color-base-100);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    box-shadow:
+      0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+      0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  }
+
+  .tw-dashboard .dashboard-diagram-tab-content .card-body:empty {
+    @apply min-h-[12rem];
+  }
+
+  .tw-dashboard table.data-grid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius-box);
+    text-align: left;
+    font-size: var(--text-sm);
+  }
+
+  .tw-dashboard table.data-grid thead th {
+    background-color: var(--color-base-200);
+  }
+
+  .tw-dashboard table.data-grid tbody tr:nth-child(even) {
+    background-color: var(--color-base-200);
+  }
+
+  .tw-dashboard table.data-grid :where(th, td) {
+    padding-inline: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-base-300);
+  }
+}
+
+/* ---- web/tailwind/modules/admin-menu/admin-menu.scss ---- */
+/**
+ * Admin menu — cosmetic only on top of Magento/backend styles.css.
+ * Magento uses a dark .menu-wrapper column + .submenu flyout (left:100%, transform). Do NOT:
+ * - force flex row on #nav or light bg on <nav> (breaks sidebar + contrast),
+ * - override .submenu position/left/top/transform (breaks flyout / causes overlap).
+ *
+ * DaisyUI: optional accents via theme vars; no @apply hover:* or btn*.
+ */
+
+/* Current root item — primary pill (does not change flyout geometry) */
+.admin__menu.tw-admin-menu ul#nav > li.level-0._current > a,
+.admin__menu.tw-admin-menu ul#nav > li.level-0._active > a {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+/* Light submenu panel: only surface + typography; positioning stays from Magento */
+.admin__menu.tw-admin-menu .level-0 > .submenu {
+  border-radius: var(--radius-box);
+  border: 1px solid var(--color-base-300);
+  background-color: var(--color-base-100);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.12),
+    0 8px 10px -6px rgb(0 0 0 / 0.08);
+  /* Default text on light panel (Magento link colors assume dark sidebar) */
+  color: var(--color-base-content);
+}
+
+/*
+ * Magento core: .admin__menu .submenu a { color: #fcfcfc }, .submenu-title { color: #fff }
+ * — for dark brown submenu panels. Our panel is light; must override (core wins without !important).
+ */
+.admin__menu.tw-admin-menu .submenu .submenu-title,
+.admin__menu.tw-admin-menu .submenu .submenu-sub-title,
+.admin__menu.tw-admin-menu .submenu .submenu-group-title,
+.admin__menu.tw-admin-menu .submenu .submenu-group-title span,
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close),
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close) span {
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .submenu .submenu-title {
+  margin: 0 !important;
+  margin-bottom: calc(var(--spacing) * 2) !important;
+  padding-inline: calc(var(--spacing) * 3);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: calc(var(--text-xs) * 3) !important;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-base-200);
+}
+
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close) {
+  border-radius: var(--radius-lg);
+}
+
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close):hover,
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close):hover span {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .submenu li._current > a:not(.action-close),
+.admin__menu.tw-admin-menu .submenu li._current > a:not(.action-close) span {
+  color: var(--color-primary) !important;
+  font-weight: var(--font-weight-medium);
+  background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.admin__menu.tw-admin-menu .action-close._close {
+  border-radius: calc(infinity * 1px);
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .action-close._close:hover {
+  background-color: var(--color-base-200);
+}
+
+/* ---- web/tailwind/extensions/_load-order.scss ---- */
+/* Loaded after web/tailwind/modules (see merge-scss.cjs). Add optional *.scss here. */

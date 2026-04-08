@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Child theme adds Tailwind output after Magento/backend CSS.
+ * Do not remove css/styles.css — the parent LESS bundle is required for a usable admin UI;
+ * tailwind.css (utilities + merged SCSS) layers on top.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="css/tailwind.css" order="100"/>
+    </head>
+</page>

@@ -1,0 +1,14 @@
+/* Tailwind v4 + DaisyUI 5 — no Preflight (Magento/backend styles.css is the base layer). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@config "../../tailwind.config.js";
+
+@plugin "daisyui" {
+  themes: corporate --default;
+  logs: false;
+}
+
+/* Merged SCSS (admin-menu, admin-dashboard, admin-base) */
+@import "./_merged.css";

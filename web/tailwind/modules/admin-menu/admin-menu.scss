@@ -1,0 +1,79 @@
+/**
+ * Admin menu — cosmetic only on top of Magento/backend styles.css.
+ * Magento uses a dark .menu-wrapper column + .submenu flyout (left:100%, transform). Do NOT:
+ * - force flex row on #nav or light bg on <nav> (breaks sidebar + contrast),
+ * - override .submenu position/left/top/transform (breaks flyout / causes overlap).
+ *
+ * DaisyUI: optional accents via theme vars; no @apply hover:* or btn*.
+ */
+
+/* Current root item — primary pill (does not change flyout geometry) */
+.admin__menu.tw-admin-menu ul#nav > li.level-0._current > a,
+.admin__menu.tw-admin-menu ul#nav > li.level-0._active > a {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+/* Light submenu panel: only surface + typography; positioning stays from Magento */
+.admin__menu.tw-admin-menu .level-0 > .submenu {
+  border-radius: var(--radius-box);
+  border: 1px solid var(--color-base-300);
+  background-color: var(--color-base-100);
+  box-shadow:
+    0 20px 25px -5px rgb(0 0 0 / 0.12),
+    0 8px 10px -6px rgb(0 0 0 / 0.08);
+  /* Default text on light panel (Magento link colors assume dark sidebar) */
+  color: var(--color-base-content);
+}
+
+/*
+ * Magento core: .admin__menu .submenu a { color: #fcfcfc }, .submenu-title { color: #fff }
+ * — for dark brown submenu panels. Our panel is light; must override (core wins without !important).
+ */
+.admin__menu.tw-admin-menu .submenu .submenu-title,
+.admin__menu.tw-admin-menu .submenu .submenu-sub-title,
+.admin__menu.tw-admin-menu .submenu .submenu-group-title,
+.admin__menu.tw-admin-menu .submenu .submenu-group-title span,
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close),
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close) span {
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .submenu .submenu-title {
+  margin: 0 !important;
+  margin-bottom: calc(var(--spacing) * 2) !important;
+  padding-inline: calc(var(--spacing) * 3);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: calc(var(--text-xs) * 3) !important;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-base-200);
+}
+
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close) {
+  border-radius: var(--radius-lg);
+}
+
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close):hover,
+.admin__menu.tw-admin-menu .submenu li[class*="level-"] > a:not(.action-close):hover span {
+  background-color: var(--color-base-200);
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .submenu li._current > a:not(.action-close),
+.admin__menu.tw-admin-menu .submenu li._current > a:not(.action-close) span {
+  color: var(--color-primary) !important;
+  font-weight: var(--font-weight-medium);
+  background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
+}
+
+.admin__menu.tw-admin-menu .action-close._close {
+  border-radius: calc(infinity * 1px);
+  color: var(--color-base-content) !important;
+}
+
+.admin__menu.tw-admin-menu .action-close._close:hover {
+  background-color: var(--color-base-200);
+}

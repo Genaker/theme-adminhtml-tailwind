@@ -1,0 +1,1 @@
+../theme-frontend-win-luna/scripts/bump-static-deploy-version.cjs

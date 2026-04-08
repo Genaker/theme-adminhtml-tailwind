@@ -1,0 +1,27 @@
+/**
+ * Admin base — global shell. Magento/backend `styles.css` stays loaded from the parent theme;
+ * Tailwind layers (components in web/tailwind/modules) refine menu, dashboard, etc.
+ */
+
+/* Minimal shell; prefer @layer components in admin-menu / admin-dashboard for new UI. */
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-color: #f8f8f8;
+  color: #303030;
+  font-size: 1.4rem;
+  line-height: 1.36;
+}
+
+/*
+ * Magento/backend: Admin Icons glyph on :checked::after for radios/checkboxes under .admin__scope-old.
+ * Removes duplicate “check” when using DaisyUI or native accent — keep a single visual.
+ */
+.admin__scope-old input[type="radio"]:checked::after,
+.admin__scope-old input[type="checkbox"]:checked::after {
+  content: none !important;
+  display: none !important;
+  font-family: initial !important;
+}

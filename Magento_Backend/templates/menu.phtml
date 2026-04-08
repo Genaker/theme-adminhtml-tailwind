@@ -1,0 +1,13 @@
+<?php
+/**
+ * Main admin menu — markup from renderNavigation(). Styling: see admin-menu.scss.
+ * Do not add flex/bg-base on <nav>: Magento uses a dark .menu-wrapper sidebar + right flyout.
+ */
+?>
+<nav
+    data-mage-init='{"globalNavigation": {}}'
+    class="admin__menu tw-admin-menu"
+    aria-label="<?= $block->escapeHtmlAttr(__('Main menu')) ?>"
+>
+    <?= /* @noEscape */ $block->renderNavigation($block->getMenuModel(), 0, 12) ?>
+</nav>
